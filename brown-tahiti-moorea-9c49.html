@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!--PMTP_FRESH--><meta name="pmtp-build" content="mx53jpslvn1hil"><script>(function(){var V="mx53jpslvn1hil",N="pmtp-"+"build",last=0;var RX=new RegExp("<meta name=\""+N+"\" content=\"([^\"]+)\"");function read(r){if(!r.ok)return"";if(!r.body||!r.body.getReader||!window.TextDecoder)return r.text();var rd=r.body.getReader(),dec=new TextDecoder(),buf="";function pump(){return rd.read().then(function(x){if(x.done)return buf;buf+=dec.decode(x.value,{stream:true});if(RX.test(buf)||buf.length>65536){try{rd.cancel()}catch(e){}return buf}return pump()})}return pump()}function go(v){var q=new URLSearchParams(location.search),t=q.get("pv")===v?(+q.get("pt")||1):0;if(t>=3)return;q.set("pv",v);q.set("pt",String(t+1));location.replace(location.pathname+"?"+q.toString()+location.hash)}function check(){var n=Date.now();if(n-last<60000||!window.fetch)return;last=n;fetch(location.pathname+"?pmtpcheck="+n,{cache:"no-store"}).then(read).then(function(t){var m=RX.exec(t||"");if(m&&m[1]!==V)go(m[1])}).catch(function(){})}if(document.readyState==="complete")setTimeout(check,1500);else addEventListener("load",function(){setTimeout(check,1500)});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});})();</script><!--/PMTP_FRESH-->
+<!--PMTP_FRESH--><meta name="pmtp-build" content="mx548srqsgrtfo"><script>(function(){var V="mx548srqsgrtfo",N="pmtp-"+"build",last=0;var RX=new RegExp("<meta name=\""+N+"\" content=\"([^\"]+)\"");function read(r){if(!r.ok)return"";if(!r.body||!r.body.getReader||!window.TextDecoder)return r.text();var rd=r.body.getReader(),dec=new TextDecoder(),buf="";function pump(){return rd.read().then(function(x){if(x.done)return buf;buf+=dec.decode(x.value,{stream:true});if(RX.test(buf)||buf.length>65536){try{rd.cancel()}catch(e){}return buf}return pump()})}return pump()}function go(v){var q=new URLSearchParams(location.search),t=q.get("pv")===v?(+q.get("pt")||1):0;if(t>=3)return;q.set("pv",v);q.set("pt",String(t+1));location.replace(location.pathname+"?"+q.toString()+location.hash)}function check(){var n=Date.now();if(n-last<60000||!window.fetch)return;last=n;fetch(location.pathname+"?pmtpcheck="+n,{cache:"no-store"}).then(read).then(function(t){var m=RX.exec(t||"");if(m&&m[1]!==V)go(m[1])}).catch(function(){})}if(document.readyState==="complete")setTimeout(check,1500);else addEventListener("load",function(){setTimeout(check,1500)});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});})();</script><!--/PMTP_FRESH-->
 <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="bingbot" content="noindex, nofollow, noarchive, noimageindex">
 <meta charset="UTF-8">
@@ -1724,6 +1724,11 @@ body{
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
     <span id="t-topbar-trip">Trip Dates</span>
   </div>
+  <!-- Print / Save as PDF — builds a clean printable copy (public/itinerary-print.js) -->
+  <button type="button" class="tb-print" onclick="if(window.pmtpPrint){pmtpPrint.open()}else{alert('Printing needs an internet connection — please try again when you are online.')}" title="Print or save as PDF" aria-label="Print or save as PDF">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    <span>Print</span>
+  </button>
 </div>
 
 <!-- Back-to-origin bar — appears when launched from a Home card or an Itinerary activity -->
@@ -6822,5 +6827,13 @@ calcCurrency('a');
 
 
 </script>
+<!-- Print / Save as PDF module. Absolute URL so every PUBLISHED itinerary
+     (hosted elsewhere) loads the current version without being republished. -->
+<script src="https://pmtp.eliteparadiseplanners.com/itinerary-print.js" defer></script>
+<style>
+.tb-print{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:7px 12px;border-radius:20px;border:1px solid rgba(46,139,139,.45);background:#fff;color:#2E8B8B;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;flex-shrink:0}
+.tb-print:active{opacity:.7}
+@media (max-width:380px){.tb-print span{display:none}.tb-print{padding:7px 9px}}
+</style>
 <!--PMTP_STATE_REF:38ff9214-592e-4388-b146-cf7d1d60e021--></body>
 </html>
